@@ -202,7 +202,12 @@ pero sí la fecha inventada, que es lo que un modelo así inventa más.
 ```bash
 uv run gabriela          # todo local
 uv run gabriela --ia     # todo lo contesta Claude Haiku; lo local no se carga
+uv run gabriela --whisper  # con micrófono: carga Whisper y la página ofrece «Hablarle»
 ```
+
+**Sin `--whisper` no hay micrófono**: Whisper (~1 GB) ni se carga y el botón
+«Hablarle» no aparece, pensado para un tótem que sólo tiene teclado en pantalla.
+Se combina con `--ia`. En Docker, `WHISPER=1` hace lo mismo.
 
 `--port` y `--host` cambian dónde escucha (por defecto `127.0.0.1:8000`). Con
 uvicorn a mano, o en Docker, `MODO=ia` hace lo mismo que `--ia`.

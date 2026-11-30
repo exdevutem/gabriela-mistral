@@ -50,11 +50,12 @@ async def ciclo(_app):
         if not ANTHROPIC_KEY:
             raise RuntimeError("el modo IA necesita ANTHROPIC_KEY en el .env")
         log.info("modo IA: contesta %s; no se carga el modelo local", saber.IA_MODELO)
-        pasos = (("cargar Whisper", lambda: entender.calentar(elector=False)),
-                 ("cargar la voz en vivo", vivo.calentar))
+        pasos = ((("cargar Whisper", lambda: entender.calentar(elector=False)),)
+                 if config.WHISPER else ()) + (("cargar la voz en vivo", vivo.calentar),)
     else:
         pasos = (("grabar las respuestas", calentar),
-                 ("cargar Whisper y el elector", entender.calentar),
+                 ("cargar el elector" + (" y Whisper" if config.WHISPER else ""),
+                  lambda: entender.calentar(whisper=config.WHISPER)),
                  ("cargar los documentos y el LLM", saber.calentar),
                  ("cargar la voz en vivo", vivo.calentar))
     for nombre, paso in pasos:
@@ -252,7 +253,8 @@ async def conversar(ws: WebSocket) -> None:
     # a medio grabar es peor que no ofrecerlo. En modo IA no se graba nada y
     # los badges son sugerencias que contesta Claude.
     badges = [p for p, _ in FRECUENTES] if config.IA else list(frecuentes())
-    await ws.send_json({"tipo": "listo", "visemas": VISEMAS, "frecuentes": badges})
+    await ws.send_json({"tipo": "listo", "visemas": VISEMAS, "frecuentes": badges,
+                        "microfono": config.WHISPER})
     voz = bytearray()
     parcial: asyncio.Task | None = None
     while True:
@@ -261,6 +263,8 @@ async def conversar(ws: WebSocket) -> None:
             return
         try:
             if m.get("bytes"):
+                if not config.WHISPER:
+                    continue
                 voz += m["bytes"]
                 # ponytail: se transcribe todo lo acumulado, una pasada tras
                 # otra, sin esperar. Con 8 s de tope y whisper-small son ~1 s
@@ -275,6 +279,8 @@ async def conversar(ws: WebSocket) -> None:
                     await _decir(ws, texto)
                 continue
             if msg.get("tipo") == "fin":
+                if not config.WHISPER:
+                    continue
                 if parcial:
                     await parcial  # que su texto no llegue después del final
                 pcm, voz = bytes(voz), bytearray()
