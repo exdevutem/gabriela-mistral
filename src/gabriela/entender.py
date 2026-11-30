@@ -133,13 +133,14 @@ def elegir(texto: str, disponibles, umbral: float = UMBRAL) -> str | None:
     return preguntas[i] if i is not None else None
 
 
-def calentar(elector: bool = True) -> None:
+def calentar(elector: bool = True, whisper: bool = True) -> None:
     """Carga los dos modelos antes de la primera visita: Whisper son ~1 GB y
     tarda unos segundos, que no deben pagarse con alguien hablándole. Sin
-    `elector` (modo IA), sólo Whisper."""
+    `elector` (modo IA), sólo Whisper; sin `whisper`, sólo el elector."""
     if elector:
         _indice()
-    transcribir((np.sin(np.arange(SAMPLE_RATE) / 8) * 3000).astype("<i2").tobytes())
+    if whisper:
+        transcribir((np.sin(np.arange(SAMPLE_RATE) / 8) * 3000).astype("<i2").tobytes())
 
 
 if __name__ == "__main__":

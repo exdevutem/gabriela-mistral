@@ -298,6 +298,10 @@ SABER_MARGEN = float(os.getenv("SABER_MARGEN", "0.05"))
 # documentos, ni LLM local, que ni se cargan— y suena con la voz en vivo. Se
 # elige al arrancar (ver __main__.py); MODO=ia sirve para uvicorn a mano o Docker.
 IA = os.getenv("MODO", "local") == "ia"
+# Micrófono: sólo con `gabriela --whisper` (o WHISPER=1 en Docker) se carga
+# Whisper (~1 GB) y la página ofrece «Hablarle». Un tótem sin micrófono no lo
+# necesita: escribe en el teclado de pantalla.
+WHISPER = os.getenv("WHISPER", "") == "1"
 # Sin clave, el modo IA no arranca. Es de pago (octubre de 2026: 0,10 USD
 # por millón de tokens de entrada y 0,50 de salida, ~0,0002 USD por pregunta).
 # La clave ya pertenece a un workspace: no hace falta su id para llamar.

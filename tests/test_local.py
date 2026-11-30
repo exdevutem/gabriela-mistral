@@ -562,8 +562,15 @@ def test_en_modo_ia_contesta_claude_y_no_carga_nada_local():
         async def arrancar():
             async with server.ciclo(None):
                 pass
+        # Sin --whisper no se carga Whisper; con él, sí.
+        server.config.WHISPER = False
+        asyncio.run(arrancar())
+        assert cargados == ["voz"], cargados
+        cargados.clear()
+        server.config.WHISPER = True
         asyncio.run(arrancar())
         assert cargados == [("whisper", False), "voz"], cargados
+        server.config.WHISPER = False
         salida = ("end_turn", "Esta casa fue escuela.\n Mira a tu alrededor.")
         asyncio.run(server._responder(WS(), "¿Qué fue este edificio?"))
         assert pedidos[0]["model"] == saber.IA_MODELO
