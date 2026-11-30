@@ -368,9 +368,13 @@ GRABADO_TEMPERATURA = float(os.getenv("NEUTTS_TEMPERATURA_GRABADA", "0.7"))
 # pipeline/convertir_gguf.py; el cuantizado oficial
 # (neuphonic/neutts-nano-spanish-q4-gguf) es gated aparte del modelo base.
 # Como NEUTTS_REPO: el afinado si está convertido, si no el base.
+# Sin ninguno de los dos locales, se baja de exdevutem/gabriela-mistral-neutts
+# (privado; hace falta HF_TOKEN): así no hay que correr convertir_gguf.py.
 _AFINADO_GGUF = ASSETS / "models" / "neutts-gabriela-f16.gguf"
+_BASE_GGUF = ASSETS / "models" / "neutts-nano-spanish-f16.gguf"
 VIVO_GGUF = os.getenv("VIVO_GGUF", str(_AFINADO_GGUF) if _AFINADO_GGUF.exists()
-                      else str(ASSETS / "models" / "neutts-nano-spanish-f16.gguf"))
+                      else str(_BASE_GGUF) if _BASE_GGUF.exists()
+                      else "exdevutem/gabriela-mistral-neutts:gguf/neutts-gabriela-f16.gguf")
 # "auto" = Metal si lo hay, si no CPU. Cualquier cosa distinta de "cpu" manda
 # las capas del backbone a la GPU (llama.cpp elige Metal o CUDA según cómo se
 # compiló); el codec corre en el mismo dispositivo con torch.

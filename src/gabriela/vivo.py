@@ -22,6 +22,7 @@ import threading
 import time
 from collections.abc import Iterator
 from functools import lru_cache
+from pathlib import Path
 
 import numpy as np
 
@@ -62,6 +63,17 @@ def unidades(texto: str) -> list[str]:
     return piezas
 
 
+def _gguf(ref: str) -> str:
+    """`repo:archivo` de Hugging Face -> ruta local (se baja una vez a la caché).
+    NeuTTS sólo acepta una ruta o un repo cuyo nombre termina en «gguf», así que
+    lo que sea otra cosa se resuelve aquí. Una ruta o ese tipo de repo pasan igual."""
+    if ":" in ref and not Path(ref).exists():
+        from huggingface_hub import hf_hub_download
+        repo, archivo = ref.split(":", 1)
+        return hf_hub_download(repo, archivo)
+    return ref
+
+
 @lru_cache(maxsize=1)
 def precargar():
     """Backbone GGUF en la GPU y codec en el mismo dispositivo. Una vez por proceso."""
@@ -70,7 +82,7 @@ def precargar():
     voice._usar_espeak_del_sistema()
     dispositivo = voice._device() if VIVO_DEVICE == "auto" else VIVO_DEVICE
     t = time.time()
-    modelo = NeuTTS(backbone_repo=VIVO_GGUF, backbone_device=dispositivo,
+    modelo = NeuTTS(backbone_repo=_gguf(VIVO_GGUF), backbone_device=dispositivo,
                     codec_repo="neuphonic/neucodec", codec_device=dispositivo,
                     language="es", seed=SEED)
     # Sin esto, llama-cpp-python libera el modelo al desmontar el intérprete,

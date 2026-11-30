@@ -131,14 +131,19 @@ el tono cae a 8 Hz del de la referencia (nota 0,95).
 ```bash
 brew install cmake                       # llama-cpp-python compila llama.cpp
 uv sync
-uv run pipeline/convertir_gguf.py        # una vez: crea assets/models/*.gguf (467 MB)
+uv run hf auth login                     # el GGUF se baja solo de exdevutem/gabriela-mistral-neutts (privado)
 uv run python -m gabriela.vivo "Hola, soy Lucila Godoy Alcayaga."   # mide la latencia
 ```
 
 En la página, `/decir <texto>` en la caja de mensaje lo dice con la voz en vivo;
 por WebSocket es `{"tipo": "decir", "texto": "…"}`.
 
-`convertir_gguf.py` existe porque el GGUF oficial
+Sin los `.gguf` en `assets/models/`, el afinado se baja de
+[`exdevutem/gabriela-mistral-neutts`](https://huggingface.co/exdevutem/gabriela-mistral-neutts)
+(privado; hace falta acceso a la organización y `HF_TOKEN`) a la caché de Hugging
+Face. Ojo: un `HF_TOKEN` viejo en el shell pisa el de `hf auth login`. Ese repo
+también tiene el safetensors afinado y la conversión sin afinar. Para regenerarlos
+a mano, `uv run pipeline/convertir_gguf.py`, que existe porque el GGUF oficial
 (`neuphonic/neutts-nano-spanish-q4-gguf`) es *gated* aparte del modelo base.
 Con ese acceso, `VIVO_GGUF=neuphonic/neutts-nano-spanish-q4-gguf` lo reemplaza y
 queda más pequeño y más rápido. **Sin probar todavía en el clúster**: la imagen

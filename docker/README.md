@@ -59,9 +59,10 @@ viejos. Apagado, hay que nombrar las extensiones: el build pide AVX2 + FMA, que
 tiene cualquier Xeon desde Haswell (2013). Si el nodo es anterior,
 `--build-arg LLAMA_CPU="-DGGML_AVX=ON"`.
 
-**La voz en vivo necesita su GGUF en el volumen**: `pipeline/convertir_gguf.py`
-lo genera en `assets/models/neutts-nano-spanish-f16.gguf` (467 MB) y hay que
-copiarlo a `/modelos/`. Sin él el servidor arranca igual, pero lo que contesta
+**La voz en vivo necesita su GGUF**: sin `HF_TOKEN` en el contenedor, hay que
+copiarlo a `/modelos/` (el afinado `neutts-gabriela-f16.gguf`, o el que genera
+`pipeline/convertir_gguf.py`; 467 MB). Con `HF_TOKEN` se baja solo de
+`exdevutem/gabriela-mistral-neutts`. Sin él el servidor arranca igual, pero lo que contesta
 el LLM queda escrito y sin voz.
 
 ### Desde GitHub Actions
