@@ -17,26 +17,28 @@
          background: var(--fondo); color: var(--tinta);
          font: 16px/1.6 "Iowan Old Style", Georgia, serif; }
   canvas { flex: 1; width: 100%; min-height: 0; display: block; }
-  #pie { padding: 1rem 1.25rem 1.5rem; display: flex; flex-direction: column;
-         gap: .75rem; max-width: 46rem; width: 100%; margin: 0 auto; }
-  #dicho { min-height: 3.2em; margin: 0; font-size: 1.15rem; }
+  #pie { padding: 1rem clamp(1rem, 3vw, 2.5rem) 1.5rem; display: flex; flex-direction: column;
+         gap: .75rem; width: 100%; margin: 0 auto; }
+  #dicho { min-height: 3.2em; margin: 0; font-size: clamp(1.15rem, 2.4vh, 2.2rem); }
   #dicho.pensando { color: var(--tenue); font-style: italic; }
   #dicho.error { color: #f0b7a4; }
   /* De qué documentos del museo salió una respuesta que no estaba grabada. */
-  #fuentes { margin: -.4rem 0 0; font-size: .78rem; color: var(--tenue); }
+  #fuentes { margin: -.4rem 0 0; font-size: clamp(.8rem, 1.5vh, 1.3rem); color: var(--tenue); }
   #fuentes a { color: inherit; }
   #fuentes[hidden] { display: none; }
   form { display: flex; gap: .5rem; }
-  input { flex: 1; padding: .7rem .9rem; border-radius: .4rem; font: inherit;
-          background: #1e1917; color: var(--tinta); border: 1px solid #352d28; }
+  input { flex: 1; min-width: 0; padding: .7rem .9rem; border-radius: .4rem; font: inherit;
+          background: #1e1917; color: var(--tinta); border: 1px solid #352d28;
+          font-size: clamp(1.1rem, 2.4vh, 2.2rem); }
   input:focus { outline: 2px solid #7a6a55; outline-offset: 1px; }
-  button { padding: .7rem 1.3rem; border: 0; border-radius: .4rem; font: inherit;
-           background: #7a6a55; color: #14100e; cursor: pointer; }
+  button { min-height: clamp(3rem, 5vh, 5.5rem); padding: .7rem 1.6rem; border: 0; border-radius: .4rem; font: inherit;
+           background: #7a6a55; color: #14100e; cursor: pointer;
+           font-size: clamp(1rem, 2.2vh, 2rem); }
   button:disabled { opacity: .45; cursor: default; }
   #microfono { background: transparent; color: var(--tinta); border: 1px solid #7a6a55; }
   #microfono[aria-pressed="true"] { background: #a5523f; border-color: #a5523f; color: var(--tinta); }
   #microfono[hidden] { display: none; }
-  #aviso { margin: 0; font-size: .78rem; color: var(--tenue); text-align: center; }
+  #aviso { margin: 0; font-size: clamp(.8rem, 1.5vh, 1.3rem); color: var(--tenue); text-align: center; }
   /* Preguntas frecuentes: una sola fila que se arrastra. En vertical ocuparían
      cuatro filas y le comerían la cara, que es lo que la gente vino a ver. */
   #badges { display: flex; gap: .4rem; overflow-x: auto; padding-bottom: .15rem;
@@ -44,8 +46,8 @@
             /* Difumina los bordes para que se vea que la fila sigue. */
             mask-image: linear-gradient(90deg, transparent, #000 1.2rem,
                         #000 calc(100% - 1.2rem), transparent); }
-  #badges button { flex: 0 0 auto; padding: .35rem .8rem; border-radius: 1rem;
-                   font-size: .82rem; background: transparent; color: var(--tenue);
+  #badges button { flex: 0 0 auto; min-height: clamp(2.8rem, 4.4vh, 4.8rem); padding: .4rem 1.3rem; border-radius: 3rem;
+                   font-size: clamp(.95rem, 2vh, 1.8rem); background: transparent; color: var(--tenue);
                    border: 1px solid #352d28; cursor: pointer; }
   #badges button:hover:not(:disabled) { color: var(--tinta); border-color: #7a6a55; }
   #badges button:focus-visible { outline: 2px solid #7a6a55; outline-offset: 1px; }
@@ -53,14 +55,30 @@
      arrastrar, con el tiempo al lado. */
   #reproductor { display: flex; align-items: center; gap: .6rem; }
   #reproductor[hidden] { display: none; }
-  #reproductor button { padding: .35rem .7rem; min-width: 2.6rem; font-size: .9rem;
+  #reproductor button { min-width: clamp(3.4rem, 5vh, 5.5rem); padding: .35rem .9rem; font-size: clamp(1rem, 2vh, 1.8rem);
                         background: transparent; color: var(--tinta);
                         border: 1px solid #352d28; }
   #reproductor button:hover { border-color: #7a6a55; }
   #reproductor button:focus-visible { outline: 2px solid #7a6a55; outline-offset: 1px; }
-  #barra { flex: 1; accent-color: #7a6a55; min-width: 0; }
-  #tiempo { font-size: .82rem; color: var(--tenue); font-variant-numeric: tabular-nums;
+  #barra { flex: 1; accent-color: #7a6a55; min-width: 0; height: clamp(1.6rem, 3vh, 3rem); }
+  #tiempo { font-size: clamp(.95rem, 1.9vh, 1.7rem); color: var(--tenue); font-variant-numeric: tabular-nums;
             white-space: nowrap; }
+  /* Teclado en pantalla: el tótem es un 43" vertical con touch infrarrojo, sin
+     teclado del sistema. Las teclas miden ~8vw (≈85 px en 1080 de ancho) para
+     acertar con el dedo. Va debajo del pie y le quita alto al lienzo. */
+  #teclado { padding: .6rem .6rem 1rem; background: #1a1513; border-top: 1px solid #352d28;
+             display: flex; flex-direction: column; gap: .5rem; user-select: none;
+             -webkit-user-select: none; touch-action: manipulation; }
+  #teclado[hidden] { display: none; }
+  #teclado .fila { display: flex; gap: .5rem; justify-content: center; }
+  #teclado button { flex: 1 1 0; min-width: 0; height: clamp(3.6rem, 5.4vh, 6.5rem);
+                    padding: 0; font-size: clamp(1.4rem, 2.6vh, 2.4rem);
+                    background: #2a221e; color: var(--tinta); border: 1px solid #352d28; }
+  #teclado button:active { background: #7a6a55; color: #14100e; }
+  #teclado .ancha { flex: 1.6 1 0; }
+  #teclado .espacio { flex: 5 1 0; }
+  #teclado .accion { background: #7a6a55; color: #14100e; }
+  #teclado [aria-pressed="true"] { background: #7a6a55; color: #14100e; }
   /* Lo que va entendiendo mientras el visitante habla. */
   #dicho.escuchando { color: var(--tenue); }
   #dicho.escuchando::after { content: ' ●'; color: #a5523f;
@@ -85,7 +103,7 @@
     </div>
     <div id="badges" role="group" aria-label="Preguntas frecuentes"></div>
     <form id="forma">
-      <input id="entrada" autocomplete="off" autofocus
+      <input id="entrada" autocomplete="off" autofocus inputmode="none"
              placeholder="Pregúntale algo…" aria-label="Tu mensaje">
       <button id="microfono" type="button" aria-pressed="false" hidden>Hablarle</button>
       <button id="enviar" type="submit">Preguntar</button>
@@ -93,6 +111,7 @@
     <p id="aviso">Recreación con inteligencia artificial. No es una grabación
       ni un testimonio real de Gabriela Mistral (1889–1957).</p>
   </div>
+  <div id="teclado" role="group" aria-label="Teclado" hidden></div>
 
 <script type="module">
 import { crearAvatar } from './static/avatar.js';
@@ -223,6 +242,8 @@ function alMensaje({ data }) {
       b.onclick = () => preguntar(pregunta);
       badges.append(b);
     }
+    // Sin --whisper el servidor no entiende voz: ni se ofrece el micrófono.
+    microfono.hidden = !(m.microfono && puedeGrabar);
     ocupado(false);
   }
   if (m.tipo === 'pensando') pensar();
@@ -307,7 +328,7 @@ const CAPTURA = URL.createObjectURL(new Blob([`
     }
   });`], { type: 'text/javascript' }));
 let grabando = null, corte = 0;
-if (navigator.mediaDevices?.getUserMedia && window.AudioWorkletNode) microfono.hidden = false;
+const puedeGrabar = !!(navigator.mediaDevices?.getUserMedia && window.AudioWorkletNode);
 
 microfono.onclick = async () => {
   if (grabando) { terminar(); return; }
@@ -379,8 +400,71 @@ function a16k(trozos, origen) {
 forma.onsubmit = (e) => {
   e.preventDefault();
   const texto = entrada.value.trim();
-  if (texto) preguntar(texto);
+  if (texto) { cerrarTeclado(); mayus = true; preguntar(texto); }
 };
+
+// Teclado en pantalla. `inputmode="none"` evita el del sistema pero deja
+// escribir con uno físico. Se abre al tocar el campo —no al enfocarlo, porque
+// ocupado() lo enfoca solo tras cada respuesta— y se cierra al preguntar.
+const teclado = document.getElementById('teclado');
+const FILAS = [
+  [...'1234567890'],
+  [...'qwertyuiop'],
+  [...'asdfghjklñ'],
+  ['⇧', ...'zxcvbnm', '⌫'],
+  [...'áéíóú¿?¡!,.'],
+  ['Cerrar', ' ', 'Preguntar'],
+];
+let mayus = true;  // una mayúscula al empezar cada pregunta
+const teclas = [];
+for (const fila of FILAS) {
+  const div = document.createElement('div');
+  div.className = 'fila';
+  for (const t of fila) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.dataset.t = t;
+    if (t === ' ') { b.className = 'espacio'; b.textContent = 'espacio'; }
+    else { b.textContent = t; if (t.length > 1 || '⇧⌫'.includes(t)) b.className = 'ancha'; }
+    if (t === 'Preguntar') b.className = 'ancha accion espacio';
+    if (t === 'Cerrar') b.className = 'ancha';
+    if (t === '⇧') b.setAttribute('aria-label', 'Mayúscula');
+    if (t === '⌫') b.setAttribute('aria-label', 'Borrar');
+    teclas.push(b); div.append(b);
+  }
+  teclado.append(div);
+}
+const pintarTeclas = () => {
+  for (const b of teclas) {
+    const t = b.dataset.t;
+    if (t === '⇧') b.setAttribute('aria-pressed', mayus);
+    else if (/^\p{L}$/u.test(t) && !'áéíóú'.includes(t)) b.textContent = mayus ? t.toUpperCase() : t;
+  }
+};
+const abrirTeclado = () => { teclado.hidden = false; pintarTeclas(); };
+const cerrarTeclado = () => { teclado.hidden = true; };
+entrada.addEventListener('pointerdown', abrirTeclado);
+// pointerdown y no click: con el IR el click llega tarde. preventDefault
+// mantiene el foco (y el cursor) en el campo.
+teclado.addEventListener('pointerdown', (e) => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  e.preventDefault();
+  const t = b.dataset.t;
+  if (t === 'Cerrar') return cerrarTeclado();
+  if (t === 'Preguntar') return forma.requestSubmit();
+  if (t === '⇧') { mayus = !mayus; return pintarTeclas(); }
+  entrada.focus();
+  const i = entrada.selectionStart ?? entrada.value.length, f = entrada.selectionEnd ?? i;
+  if (t === '⌫') {
+    const d = i === f ? Math.max(0, i - 1) : i;
+    entrada.setRangeText('', d, f, 'end');
+  } else {
+    const c = /^\p{L}$/u.test(t) && mayus && !'áéíóú'.includes(t) ? t.toUpperCase() : t;
+    entrada.setRangeText(c, i, f, 'end');
+    if (mayus) { mayus = false; pintarTeclas(); }
+  }
+});
+
 </script>
 </body>
 </html>
